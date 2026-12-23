@@ -67,3 +67,14 @@ App Store: Apple Developer Program, $99/year, plus privacy policy and App Review
 * Android Auto Backup and iCloud device backup include it automatically (user must have phone backup switched on).
 * Settings → **Save backup** shares a `.json` file (to Drive, iCloud Drive, email…); **Restore** merges it back.
 * Uninstalling the app removes its data, as on any app; restore from the backup file or device backup.
+
+## Fixed signing key (needed for Google sign-in)
+`signing/debug.keystore` is used for every build, so the app's signature never changes between builds.
+Its SHA-1 fingerprint is `13:E1:3C:A1:7E:3C:63:CC:8E:A0:6E:F1:42:B5:C9:72:09:A7:AC:91`.
+Use this when creating the Google **Android** OAuth client. (It is a personal test key; for the Play Store use your own release key.)
+
+## New in this version
+* **Previous experience** (Settings → Previous experience): totals brought forward from before the app. They are added to the totals on the home screen and printed as "BROUGHT FORWARD" in exports.
+* **Photos & videos** on every flight (open a flight → Photos & videos → ＋). Stored in the app's private storage on the phone. They are deliberately **excluded from the Google cloud backup** (Android's 25 MB limit would otherwise stop your logbook from backing up at all). Use Share in the viewer to save them elsewhere. Deleting a flight deletes its media.
+* **Export to match a paper logbook** (Settings → Export…): ICAO layout (EASA, UK and most national authorities), FAA-style layout, full-data layout, or **Customize columns** to build the layout of any country's logbook (choose, order and rename columns; save it under a name). Choices for time format (HH:MM or decimal), date format, airport codes (ICAO/IATA), page totals every N rows (This page / Previous pages / Total time) and the Brought-forward row.
+  Printed logbooks differ by country; the presets follow the common ICAO/FAA structures, and Customize covers the rest. Check the first export against your paper book.
