@@ -9,4 +9,4 @@ window.CFG = {
     clientId: "",
     redirect: "com.pilotlogbook.app://auth"
   }
-};
+supabase: { url: "", anonKey: "" }};
